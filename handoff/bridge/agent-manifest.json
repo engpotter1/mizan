@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "mizan_handoff"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
