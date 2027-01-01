@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mizan - the clauses that cost you money</title>
+  <meta name="description" content="Paste a contract. Mizan quotes the clauses that cost you money, has five agents argue over every finding, and gives you the wording to ask for instead. An open agentic website.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./assistant.css">
+  <script type="module" src="./js/page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the contract</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="wordmark">
+        <span class="wordmark-ar" lang="ar" dir="rtl">ميزان</span>
+        <span class="wordmark-en">Mizan</span>
+      </div>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#review">Review a contract</a>
+        <a href="#how">How it works</a>
+        <a href="./agents.html">For agents</a>
+        <a class="nav-cta" href="#assistant" id="ask-assistant">Ask the assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">An open agentic website</p>
+        <h1>Reads a contract and shows the clauses that cost you money.</h1>
+        <p class="lede" id="tagline">Five agents argue over every finding before it reaches you.</p>
+        <div class="hero-actions">
+          <button type="button" id="load-sample" class="button">Load the demonstration contract</button>
+          <a class="button button-quiet" href="?example=1">See an example review</a>
+          <a class="button button-quiet" href="#assistant">Ask the assistant to review it</a>
+        </div>
+        <p class="hero-note">Nothing is uploaded. The contract stays in this tab, and the review runs in your browser on the model you choose.</p>
+      </div>
+    </section>
+
+    <section id="review" class="review wrap" aria-labelledby="review-heading">
+      <div class="panel contract-panel">
+        <h2 id="review-heading">The contract</h2>
+        <p class="panel-hint">Paste the text of a contract: the clauses matter, the formatting does not.</p>
+        <label class="visually-hidden" for="contract-text">Contract text</label>
+        <textarea id="contract-text" name="contract-text" rows="16" spellcheck="false" placeholder="Paste the contract here. For example the payment, renewal, termination, indemnity and governing-law clauses."></textarea>
+        <div class="panel-foot">
+          <span id="contract-count" class="muted">Nothing on the page yet.</span>
+          <span class="panel-buttons">
+            <button type="button" id="use-contract" class="button button-small">Use this contract</button>
+            <button type="button" id="clear-page" class="button button-small button-quiet">Clear</button>
+          </span>
+        </div>
+        <p id="contract-notice" class="notice" role="status"></p>
+      </div>
+
+      <div class="panel findings-panel">
+        <h2>What the agents found</h2>
+        <p id="findings-summary" class="panel-hint">Paste a contract above, or load the demonstration contract, then ask the assistant to review it.</p>
+        <p><button type="button" id="load-example" class="button button-small button-quiet">See an example review</button></p>
+        <div id="findings-list" class="findings-list"></div>
+      </div>
+    </section>
+
+    <section id="how" class="how wrap" aria-labelledby="how-heading">
+      <h2 id="how-heading">Five agents argue. One rules. Every quote is checked.</h2>
+      <ol class="agent-flow">
+        <li>
+          <h3>Scout</h3>
+          <p>Pulls out the clauses that carry money or remove a right, and quotes each one word for word.</p>
+        </li>
+        <li>
+          <h3>Cost analyst</h3>
+          <p>Names the trigger, the amount or rate, and whether the contract states a figure at all.</p>
+        </li>
+        <li>
+          <h3>Rights reader</h3>
+          <p>Reads what you must do, by when, and what you give up: licences, waivers, notice traps, venue.</p>
+        </li>
+        <li>
+          <h3>Critic</h3>
+          <p>Argues against the other three: what is overstated, what is ordinary, what is not really a cost, what they missed.</p>
+        </li>
+        <li>
+          <h3>Redliner</h3>
+          <p>Writes the sentence to ask for instead, in the contract's own register.</p>
+        </li>
+      </ol>
+      <p class="judge-line"><strong>The judge</strong> rules on the argument, ranks what survives and records it on the page. The page then checks every clause quote against the contract you pasted, and refuses any finding whose quote is not in the text. That is why a finding here can be argued with, but not invented.</p>
+      <div class="how-columns">
+        <div>
+          <h3>What it reads</h3>
+          <ul id="clause-groups" class="plain-list"></ul>
+        </div>
+        <div>
+          <h3>What it will not do</h3>
+          <ul id="limits" class="plain-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Mizan</h2>
+      <p>Paste a contract above, then ask for the clauses that cost you money. The five agents run on the model you choose, in your browser.</p>
+      <p class="assistant-note">Your messages and the contract text go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still paste and read the contract yourself.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="for-agents wrap">
+      <h2>Mizan is also an agent</h2>
+      <p>Other agentic websites can call Mizan's network and get the same review back, with the clause quotes and what each one costs. The network, its agents and their instructions are published as JSON, and the runtime runs them in the visitor's browser.</p>
+      <p><a class="button button-quiet" href="./agents.html">Read the agent-facing page</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Mizan</strong> explains contract language. It is not a lawyer and gives no legal advice. A qualified lawyer should review anything you are about to sign.</p>
+      <p class="muted">Open source under the MIT licence. Built by Hamza Nashy and Hady Nasr, team NUSC. <a href="mailto:engpotter1@gmail.com">engpotter1@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
