@@ -45,6 +45,17 @@ the contract says.
 Mizan shares no write with other sites, so a caller can never record findings on someone
 else's page or read a contract that is sitting in another visitor's tab.
 
+## The handoff demonstration
+
+`handoff/` is a second, separate agentic website in the same repository: its own manifest,
+its own front agent (`mizan_caller`), and its own published network. Its only job is to
+read a contract on its page and hand the review to Mizan's network, which is named by URL
+in that agent's tools. Its visitor sees a consent card naming Mizan before anything is
+sent, and Mizan's agents then run in the same browser.
+
+- Page: https://engpotter1.github.io/mizan/handoff/
+- Its network: https://engpotter1.github.io/mizan/handoff/mizan_handoff
+
 ## Run it locally
 
 ```shell
