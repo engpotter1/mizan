@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mizan_handoff",
+      "front_man": "mizan_caller",
+      "aliases": [
+        "mizan_handoff",
+        "mizan_caller"
+      ],
+      "url": "mizan_handoff"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
