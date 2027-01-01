@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mizan_review",
+      "front_man": "mizan_judge",
+      "aliases": [
+        "mizan_review",
+        "mizan_judge"
+      ],
+      "url": "mizan_review"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
