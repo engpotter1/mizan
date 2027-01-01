@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two agents, one contract - Mizan handoff demonstration</title>
+  <meta name="description" content="A caller agent reads a contract on this page and hands the review to Mizan's agent network on another URL. You see the request leave, and the findings come back.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assistant.css">
+  <script type="module" src="./handoff.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="wordmark">
+        <span class="wordmark-ar" lang="ar" dir="rtl">ميزان</span>
+        <span class="wordmark-en">Mizan</span>
+      </div>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="../index.html">The site</a>
+        <a href="../agents.html">For agents</a>
+        <a class="nav-cta" href="../index.html#assistant">Ask Mizan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap agent-page">
+    <section class="hero">
+      <p class="eyebrow">Agent to agent</p>
+      <h1>Two agents, one contract.</h1>
+      <p class="lede">The agent on this page is a caller. It reads the contract below, then hands the review to a different agentic website, Mizan, which runs on its own URL. Nothing leaves this page until you agree on the card that names Mizan.</p>
+      <p class="muted">This page publishes its own network, <code>mizan_handoff</code>, and names Mizan's network URL in that agent's tools. It is a separate site manifest and a separate front agent from the one on Mizan's own page.</p>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">What you are watching</h2>
+      <ol class="steps">
+        <li>The caller agent calls <code>website_get_contract_text</code> on this page and gets the contract, word for word.</li>
+        <li>It writes one request to Mizan's network: the contract plus what to look for. The card shows you the start of that request and the site it goes to.</li>
+        <li>Mizan's five specialists and its judge run in your browser, on your model and key, and return the findings with the clause quotes.</li>
+        <li>The caller reports what Mizan found. It never reviews the contract itself, and it cannot see the findings Mizan draws on its own page.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="contract">
+      <h2 id="contract">The contract on this page</h2>
+      <label class="visually-hidden" for="contract-text">Contract text</label>
+      <textarea id="contract-text" rows="10" spellcheck="false"></textarea>
+      <p class="muted">Paste your own contract here to hand that one to Mizan instead.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the caller agent</h2>
+      <p>Say "hand this contract to Mizan" and watch the request leave. Your messages, the contract and the request go to the LLM provider you choose below.</p>
+      <p id="assistant-status" role="status">Connecting the demonstration… If this message stays, it could not load. You can still read the contract above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Mizan</strong> explains contract language. It is not a lawyer and gives no legal advice.</p>
+      <p class="muted">Open source under the MIT licence. Hamza Nashy and Hady Nasr, team NUSC.</p>
+    </div>
+  </footer>
+  <script type="module">
+    import { App } from "./js/contract-text.js";
+    const box = document.querySelector("#contract-text");
+    if (box) {
+      box.value = App.page.getState().contract.text;
+      box.addEventListener("input", () => App.page.setText(box.value));
+    }
+  </script>
+</body>
+</html>
