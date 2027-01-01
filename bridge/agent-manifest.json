@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "mizan_review"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
