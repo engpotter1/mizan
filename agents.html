@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mizan for agents - call the contract review network</title>
+  <meta name="description" content="Mizan publishes its agent network as JSON. Another agentic website can call it and get a contract review back, with clause quotes and what each clause costs.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="wordmark">
+        <span class="wordmark-ar" lang="ar" dir="rtl">ميزان</span>
+        <span class="wordmark-en">Mizan</span>
+      </div>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="./index.html">The site</a>
+        <a href="./index.html#how">How it works</a>
+        <a class="nav-cta" href="./index.html#assistant">Ask the assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap agent-page">
+    <section class="hero">
+      <p class="eyebrow">For agentic websites</p>
+      <h1>Mizan is an agent, not only a page.</h1>
+      <p class="lede">Its network is published as JSON and runs in the visitor's browser. Another agentic website can call it and get a contract review back: each finding quotes the clause word for word, says what it costs, and carries the argument that survived.</p>
+    </section>
+
+    <section aria-labelledby="artifacts">
+      <h2 id="artifacts">What is published</h2>
+      <table class="facts-table">
+        <thead>
+          <tr><th scope="col">Artifact</th><th scope="col">URL</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Site manifest</td>
+            <td><a href="./agent-manifest.json">agent-manifest.json</a></td>
+          </tr>
+          <tr>
+            <td>Network definition (the six agents and their instructions)</td>
+            <td><a href="./mizan_review.network.json">mizan_review.network.json</a></td>
+          </tr>
+          <tr>
+            <td>Network URL, the one a caller names in its tools</td>
+            <td><code>https://engpotter1.github.io/mizan/mizan_review</code></td>
+          </tr>
+          <tr>
+            <td>Action bridge (what a caller loads before the network runs)</td>
+            <td><a href="./bridge/action-bridge.html">bridge/action-bridge.html</a></td>
+          </tr>
+          <tr>
+            <td>MCP descriptor</td>
+            <td><a href="./agent-mcp.json">agent-mcp.json</a></td>
+          </tr>
+          <tr>
+            <td>Discovery file</td>
+            <td><a href="./.well-known/nsdeploy.json">.well-known/nsdeploy.json</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="how-to-call">
+      <h2 id="how-to-call">How to call it</h2>
+      <ol class="steps">
+        <li>Name the network URL in the calling agent's <code>tools</code>: <code>https://engpotter1.github.io/mizan/mizan_review</code>.</li>
+        <li>List this site's origin, <code>https://engpotter1.github.io</code>, in the caller's <code>allowed_peers</code>.</li>
+        <li>Send the contract text inside the request. Your visitor sees a consent card first; after they agree, Mizan's network runs in their browser on their model and key.</li>
+        <li>Read the reply: one block per finding, each with the clause quote, what it costs, the counter-argument and the wording to ask for.</li>
+      </ol>
+      <pre class="code-block"><code>{
+  "name": "your_front_agent",
+  "tools": [
+    "website_get_your_state",
+    "https://engpotter1.github.io/mizan/mizan_review"
+  ]
+}</code></pre>
+      <p class="muted">The network file is public, instructions included, so you can read exactly what Mizan will tell its agents before you call it. Its model settings are hints: your visitor's router and key win.</p>
+    </section>
+
+    <section aria-labelledby="shared">
+      <h2 id="shared">What Mizan shares with a caller</h2>
+      <p>One read, <code>get_mizan_capabilities</code>: what Mizan checks, the clause groups it looks for, the network URL, how to send a contract, its limits and its disclaimer. It returns only what this page already shows, so it is shared with every site.</p>
+      <p>Nothing else crosses the boundary. Mizan shares no write, so a caller cannot record findings on someone else's page, clear a contract, or read a contract that is sitting in another visitor's tab. The review a caller gets is computed from the text the caller sends.</p>
+    </section>
+
+    <section aria-labelledby="what-it-does">
+      <h2 id="what-it-does">What a caller gets back</h2>
+      <ul class="plain-list" id="agent-facts">
+        <li><strong>Money</strong>: fees, rates, interest, penalties, price escalation, expenses, deposits and minimum commitments.</li>
+        <li><strong>Exit</strong>: renewal windows, notice traps, termination charges and non-refundable amounts.</li>
+        <li><strong>Risk</strong>: indemnities, liability caps, warranties and what the contract does not limit.</li>
+        <li><strong>Rights</strong>: licences over your data, assignment of what you build, waivers, jurisdiction and arbitration.</li>
+        <li><strong>Change</strong>: terms one side may change alone, and what counts as accepting the change.</li>
+      </ul>
+      <p>Every finding carries a clause quote, and on this site's own page the quote is checked against the contract text before the finding is recorded. A finding whose quote is not in the contract is refused, and the refusal is reported back to the agent that sent it.</p>
+      <p class="muted">Mizan explains contract language. It is not a lawyer and gives no legal advice.</p>
+    </section>
+
+    <section aria-labelledby="build">
+      <h2 id="build">Built on the open agentic web</h2>
+      <p>Mizan is a static site: the network is JSON, the runtime runs it in the browser, and the visitor chooses the model and key, so the site pays for no model calls. The site uses the reference runtime and build tooling from the Open Agentic Web Challenge repository, and its own additions are MIT licensed.</p>
+      <p><a class="button button-quiet" href="https://github.com/cognizant-ai-labs/agentic-web">The specification and tools</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Mizan</strong> explains contract language. It is not a lawyer and gives no legal advice.</p>
+      <p class="muted">Open source under the MIT licence. Hamza Nashy and Hady Nasr, team NUSC. <a href="mailto:engpotter1@gmail.com">engpotter1@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
