@@ -1,0 +1,79 @@
+{
+  "brand": "Caller agent",
+  "networks": [
+    {
+      "name": "mizan_handoff",
+      "front_man": "mizan_caller",
+      "hocon": "./mizan_handoff.network.json",
+      "description": "A caller agent that hands a contract to Mizan's agent network and reports what came back.",
+      "tags": [
+        "agentified-website",
+        "agent-to-agent",
+        "demonstration"
+      ],
+      "sample_queries": [
+        "Hand this contract to Mizan and show me what it says.",
+        "What did Mizan find in clause 8.1?",
+        "Can you review the contract yourself without Mizan?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://engpotter1.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the Mizan network at https://engpotter1.github.io, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mizan_handoff",
+    "front_man": "mizan_caller",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3a5f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mizan_handoff",
+        "front_man": "mizan_caller",
+        "aliases": [
+          "mizan_handoff",
+          "mizan_caller"
+        ],
+        "url": "mizan_handoff"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_contract_text",
+      "load_sample_contract"
+    ]
+  }
+}
