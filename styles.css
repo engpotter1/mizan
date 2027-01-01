@@ -224,3 +224,167 @@ textarea#contract-text:focus { outline: 2px solid var(--navy); outline-offset: 1
   background: #1b2430; color: #f4efe6; border-radius: 8px; padding: 1rem 1.1rem;
   overflow-x: auto; font-size: .82rem; line-height: 1.55;
 }
+
+/* ---------- Motion and graphic treatment ---------- */
+
+html { background: var(--paper); }
+body { background: transparent; }
+
+/* The contract-ruled background: faint clause grid, a slow scan, drifting clause numbers */
+.bg-clauses {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-clauses::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 95px, rgba(31, 58, 95, .055) 95px 96px),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(31, 58, 95, .04) 31px 32px);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), rgba(0, 0, 0, .25) 70%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, .9), rgba(0, 0, 0, .25) 70%, transparent);
+}
+.bg-clauses .scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 220px;
+  background: linear-gradient(180deg, transparent, rgba(154, 107, 22, .09), rgba(154, 107, 22, .02), transparent);
+  animation: mz-scan 18s linear infinite;
+}
+@keyframes mz-scan {
+  from { transform: translateY(-240px); }
+  to { transform: translateY(105vh); }
+}
+.bg-clauses .clause-num {
+  position: absolute;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: rgba(31, 58, 95, .22);
+  animation: mz-drift 26s ease-in-out infinite alternate;
+}
+@keyframes mz-drift {
+  from { transform: translateY(0); opacity: .5; }
+  to { transform: translateY(-18px); opacity: .85; }
+}
+
+.site-header, main, .site-footer, .assistant { position: relative; z-index: 1; }
+
+/* Intro beat */
+#mz-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  transition: opacity .45s ease, transform .45s ease;
+}
+#mz-intro.mz-out {
+  opacity: 0;
+  transform: translateY(-1.5%);
+  pointer-events: none;
+}
+#mz-intro .mz-word { text-align: center; }
+#mz-intro .mz-ar {
+  display: block;
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  color: var(--ochre);
+  line-height: 1;
+}
+#mz-intro .mz-en {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: clamp(1.3rem, 4vw, 1.9rem);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-top: .6rem;
+}
+#mz-intro .mz-rule {
+  height: 2px;
+  width: 0;
+  background: var(--ochre);
+  margin: 1.1rem auto 0;
+  animation: mz-rule .65s .1s ease-out forwards;
+}
+@keyframes mz-rule { to { width: min(260px, 42vw); } }
+#mz-intro .mz-sub {
+  margin-top: 1rem;
+  font-size: .72rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  opacity: 0;
+  animation: mz-fade .5s .45s ease-out forwards;
+}
+@keyframes mz-fade { to { opacity: 1; } }
+
+/* Scroll reveal on cards and sections */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Money figures: digits carry the weight */
+.finding-money {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-top: 1px dashed var(--line);
+  padding-top: .55rem;
+  margin-top: .6rem;
+}
+.finding-money .label {
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.finding-money .amount { font-size: 1.02rem; }
+.finding-money .fig {
+  font-family: Georgia, serif;
+  font-size: 1.22em;
+  color: var(--high);
+  font-variant-numeric: tabular-nums;
+  border-bottom: 2px solid rgba(155, 44, 44, .25);
+  padding-bottom: 1px;
+}
+
+/* Clause quote gets a drawn rule */
+.finding blockquote { position: relative; overflow: hidden; }
+.finding blockquote::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ochre);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .7s ease .15s;
+}
+.finding.is-in blockquote::after { transform: scaleY(1); }
+
+/* Severity chip */
+.finding-severity { font-variant: small-caps; letter-spacing: .12em; }
+
+@media (prefers-reduced-motion: reduce) {
+  #mz-intro { display: none; }
+  .bg-clauses .scan, .bg-clauses .clause-num { animation: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .finding blockquote::after { transform: scaleY(1); transition: none; }
+  html { scroll-behavior: auto; }
+}
