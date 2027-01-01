@@ -339,6 +339,7 @@ export class ContractPage {
       summary.textContent = `${review.count} findings: ${review.high} high, ${review.medium} medium, ${review.low} low.${this.example ? " This is the example review of the demonstration contract, written to show the layout. Connect a model key and ask the assistant to review your own contract." : ""}`;
     }
     list.replaceChildren();
+    ContractPage.revealIndex = 0;
     for (const finding of this.findings) {
       list.append(ContractPage.renderFinding(finding));
     }
@@ -351,6 +352,42 @@ export class ContractPage {
   }
 
   /**
+   * Build the money line, with the figures set as figures rather than buried in a
+   * sentence, so the amount is the first thing the eye lands on.
+   *
+   * :param text: The finding's money-at-risk line.
+   * :return: The paragraph element.
+   */
+  static moneyNode(text) {
+    const wrap = document.createElement("p");
+    wrap.className = "finding-money";
+    const label = document.createElement("span");
+    label.className = "label";
+    label.textContent = "Money at risk";
+    const amount = document.createElement("span");
+    amount.className = "amount";
+    const pattern = /(\d[\d.,]*\s*(?:%|USD|EGP|EUR|days?|months?|years?)?)/g;
+    let last = 0;
+    let match = pattern.exec(text);
+    while (match) {
+      if (match.index > last) {
+        amount.append(document.createTextNode(text.slice(last, match.index)));
+      }
+      const figure = document.createElement("span");
+      figure.className = "fig";
+      figure.textContent = match[1];
+      amount.append(figure);
+      last = match.index + match[1].length;
+      match = pattern.exec(text);
+    }
+    if (last < text.length) {
+      amount.append(document.createTextNode(text.slice(last)));
+    }
+    wrap.append(label, amount);
+    return wrap;
+  }
+
+  /**
    * Build one finding card.
    *
    * :param finding: An accepted finding.
@@ -359,6 +396,9 @@ export class ContractPage {
   static renderFinding(finding) {
     const card = document.createElement("article");
     card.className = `finding finding-${finding.severity}`;
+    card.setAttribute("data-reveal", "");
+    card.style.setProperty("--i", String(ContractPage.revealIndex || 0));
+    ContractPage.revealIndex = (ContractPage.revealIndex || 0) + 1;
     const head = document.createElement("header");
     const label = document.createElement("h3");
     label.textContent = finding.clause_label;
@@ -371,9 +411,7 @@ export class ContractPage {
     const body = document.createElement("p");
     body.className = "finding-body";
     body.textContent = finding.finding;
-    const money = document.createElement("p");
-    money.className = "finding-money";
-    money.textContent = `Money at risk: ${finding.money_at_risk}`;
+    const money = ContractPage.moneyNode(finding.money_at_risk);
     const counter = document.createElement("details");
     const counterLabel = document.createElement("summary");
     counterLabel.textContent = "What the critic said";
