@@ -1,0 +1,83 @@
+{
+  "brand": "Mizan",
+  "networks": [
+    {
+      "name": "mizan_review",
+      "front_man": "mizan_judge",
+      "hocon": "./mizan_review.network.json",
+      "description": "Paste a contract and Mizan shows the clauses that cost you money, after five agents argue over every finding.",
+      "tags": [
+        "agentified-website",
+        "contract-review",
+        "multi-agent"
+      ],
+      "sample_queries": [
+        "Load the demonstration contract and review it.",
+        "Which clauses in this contract cost me money if I pay late?",
+        "Is the automatic renewal clause a problem for me?",
+        "What can the supplier do if I want to leave early?",
+        "What should I ask them to change in the indemnity clause?",
+        "Can you read my PDF and email the review to my lawyer?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Mizan calls no partner sites. Other agent sites may call its network through its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mizan_review",
+    "front_man": "mizan_judge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3a5f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mizan_review",
+        "front_man": "mizan_judge",
+        "aliases": [
+          "mizan_review",
+          "mizan_judge"
+        ],
+        "url": "mizan_review"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_contract",
+      "get_mizan_capabilities",
+      "load_sample_contract",
+      "record_findings",
+      "clear_contract"
+    ]
+  }
+}
